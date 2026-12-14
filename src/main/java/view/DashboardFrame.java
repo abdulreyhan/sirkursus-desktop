@@ -48,13 +48,13 @@ public class DashboardFrame extends JFrame {
 
     private JMenu menuMaster, menuTransaksi, menuLaporan, menuKeluar;
     private JMenuItem miPeserta, miInstruktur, miKursus, miKelas;
-    private JMenuItem miPendaftaran, miPembayaran;
+    private JMenuItem miPendaftaran, miPembayaran, miKehadiran;
     private JMenuItem miLaporanPeserta, miLaporanPendaftaran, miLaporanPembayaran;
     private JMenuItem miProfilSaya, miLogout, miTutup;
     private JMenuItem miTentang, miRefresh;
 
     // Kartu Pintasan Cepat (ikut diatur hak aksesnya di applySession)
-    private JPanel cardPeserta, cardInstruktur, cardKursus, cardKelas, cardPendaftaran, cardPembayaran;
+    private JPanel cardPeserta, cardInstruktur, cardKursus, cardKelas, cardPendaftaran, cardPembayaran, cardKehadiran;
 
     // Palet Warna Tema Oranye Modern (Serasi dengan LoginFrame)
     private final Color primaryDark = new Color(194, 65, 12);    // Oranye Tua / Terracotta
@@ -104,6 +104,8 @@ public class DashboardFrame extends JFrame {
         miPembayaran = createStyledMenuItem("Pembayaran");
         menuTransaksi.add(miPendaftaran);
         menuTransaksi.add(miPembayaran);
+        miKehadiran = createStyledMenuItem("Kehadiran Peserta");
+        menuTransaksi.add(miKehadiran);
 
         menuLaporan = createStyledMenu("Laporan");
         miLaporanPeserta = createStyledMenuItem("Laporan Peserta");
@@ -265,7 +267,7 @@ public class DashboardFrame extends JFrame {
         lblSection.setForeground(textDark);
         centerContent.add(lblSection, BorderLayout.NORTH);
 
-        JPanel gridCards = new JPanel(new GridLayout(2, 3, 18, 18));
+        JPanel gridCards = new JPanel(new GridLayout(0, 3, 18, 18));
         gridCards.setOpaque(false);
 
         cardPeserta = createModuleCard("Data Peserta", "Kelola biodata & riwayat peserta", "PESERTA",
@@ -280,6 +282,8 @@ public class DashboardFrame extends JFrame {
                 new Color(16, 185, 129), () -> miPendaftaran.doClick());
         cardPembayaran = createModuleCard("Pembayaran", "Verifikasi tagihan & bukti bayar", "KEUANGAN",
                 new Color(59, 130, 246), () -> miPembayaran.doClick());
+        cardKehadiran = createModuleCard("Kehadiran", "Catat absensi peserta per pertemuan", "KEHADIRAN",
+                new Color(139, 92, 246), () -> miKehadiran.doClick());
 
         gridCards.add(cardPeserta);
         gridCards.add(cardInstruktur);
@@ -287,6 +291,7 @@ public class DashboardFrame extends JFrame {
         gridCards.add(cardKelas);
         gridCards.add(cardPendaftaran);
         gridCards.add(cardPembayaran);
+        gridCards.add(cardKehadiran);
 
         centerContent.add(gridCards, BorderLayout.CENTER);
 
@@ -324,6 +329,7 @@ public class DashboardFrame extends JFrame {
 
         miPendaftaran.addActionListener(e -> WindowManager.open(PendaftaranFrame.class, PendaftaranFrame::new));
         miPembayaran.addActionListener(e -> WindowManager.open(PembayaranFrame.class, PembayaranFrame::new));
+        miKehadiran.addActionListener(e -> WindowManager.open(KehadiranFrame.class, KehadiranFrame::new));
         miLaporanPeserta.addActionListener(e -> ReportService.tampilkanLaporanPeserta(this));
         miLaporanPendaftaran.addActionListener(e -> WindowManager.open(PendaftaranFrame.class, PendaftaranFrame::new));
         miLaporanPembayaran.addActionListener(e -> WindowManager.open(PembayaranFrame.class, PembayaranFrame::new));
